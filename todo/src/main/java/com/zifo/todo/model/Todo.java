@@ -23,8 +23,6 @@ public class Todo {
     private boolean completed = false;
 
     private LocalDateTime createdAt = LocalDateTime.now();
-
-    // Getters and Setters
     public Long getId() {
         return id;
     }

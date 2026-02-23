@@ -8,7 +8,7 @@ function App() {
   const [todos, setTodos] = useState([]);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [filter, setFilter] = useState("all"); // all, completed
+  const [filter, setFilter] = useState("all");
   const [editingId, setEditingId] = useState(null);
   const [editTitle, setEditTitle] = useState("");
   const [editDescription, setEditDescription] = useState("");
@@ -108,8 +108,6 @@ function App() {
     <div className="app-container">
       <div className="todo-app">
         <h1>Todo List</h1>
-
-        {/* Add Todo Section */}
         <div className="add-todo-section">
           <input
             type="text"
@@ -132,7 +130,6 @@ function App() {
           </button>
         </div>
 
-        {/* Filter Section */}
         <div className="filter-section">
           <button
             className={`btn-filter ${filter === "all" ? "active" : ""}`}
@@ -148,7 +145,6 @@ function App() {
           </button>
         </div>
 
-        {/* Todo List */}
         <div className="todo-list">
           {todos.length === 0 ? (
             <p className="no-todos">No todos found. Add one above!</p>
@@ -159,7 +155,6 @@ function App() {
                 className={`todo-item ${todo.completed ? "completed" : ""}`}
               >
                 {editingId === todo.id ? (
-                  // Edit Mode
                   <div className="edit-mode">
                     <input
                       type="text"
@@ -186,7 +181,6 @@ function App() {
                     </div>
                   </div>
                 ) : (
-                  // View Mode
                   <>
                     <div className="todo-content">
                       <input
@@ -230,7 +224,6 @@ function App() {
           )}
         </div>
 
-        {/* Stats */}
         <div className="stats">
           <span>
             {todos.filter((t) => t.completed).length} completed

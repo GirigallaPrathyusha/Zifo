@@ -20,7 +20,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/todos")
-@CrossOrigin(origins = "*")  // allows React later
+@CrossOrigin(origins = "*")  
 public class TodoController {
 
     private final TodoService todoService;
@@ -28,28 +28,20 @@ public class TodoController {
     public TodoController(TodoService todoService) {
         this.todoService = todoService;
     }
-
-    // CREATE
     @PostMapping
     public Todo createTodo(@Valid @RequestBody Todo todo) {
         return todoService.createTodo(todo);
     }
-
-    // GET ALL (with optional filter)
     @GetMapping
     public List<Todo> getAllTodos(
             @RequestParam(required = false) Boolean completed) {
         return todoService.getAllTodos(completed);
     }
-
-    // UPDATE
     @PutMapping("/{id}")
     public Todo updateTodo(@PathVariable Long id,
                            @RequestBody Todo todo) {
         return todoService.updateTodo(id, todo);
     }
-
-    // DELETE
     @DeleteMapping("/{id}")
     public void deleteTodo(@PathVariable Long id) {
         todoService.deleteTodo(id);
